@@ -1,0 +1,8 @@
+POST https://localhost:7031/api/customers/name-dob
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{ "serialNo": 1001, "matchAcc": "", "panNo": "ABCDE1234F", "caller": "FETCH_KRA_NAME" }
+
+### 200 -> { "serialNo":1001, "success":true, "successFlag":"Y", "name":"...", "dob":"...", "errorMessage":null }
+### 422 -> { "serialNo":1001, "success":false, "successFlag":"N", "name":null, "dob":null, "errorMessage":"<V_ERROR_MSG>" }

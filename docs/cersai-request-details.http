@@ -1,0 +1,11 @@
+POST https://localhost:7031/api/cersai/request-details
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "panNo": "ABCDE1234F",
+  "caller": "SVC_OLN_ACCTCLR"
+}
+
+### 200 -> { "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

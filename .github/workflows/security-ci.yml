@@ -1,0 +1,68 @@
+name: Secure build (DevSecOps)
+
+on:
+  push:        { branches: [ main, master ] }
+  pull_request:
+  schedule:    [ { cron: "0 3 * * 1" } ]   # weekly re-scan: new CVEs appear without code changes
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  CI: "true"          # turns on TreatWarningsAsErrors (see Directory.Build.props)
+  DOTNET_NOLOGO: "true"
+
+jobs:
+  build-test-sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }          # full history for secret scanning
+
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Vulnerable NuGet packages (direct + transitive) - fail on any
+        run: |
+          dotnet list package --vulnerable --include-transitive 2>&1 | tee vuln.txt
+          if grep -q "has the following vulnerable packages" vuln.txt; then echo "::error::Vulnerable packages found"; exit 1; fi
+
+      - name: Deprecated packages (informational)
+        run: dotnet list package --deprecated
+
+      - name: Build (analyzers + SecurityCodeScan as errors)
+        run: dotnet build --no-restore -c Release
+
+      - name: Test
+        run: dotnet test --no-build -c Release --verbosity normal
+
+  codeql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+      - uses: github/codeql-action/init@v3
+        with: { languages: csharp, queries: security-extended }
+      - run: dotnet build -c Release
+      - uses: github/codeql-action/analyze@v3
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with: { fail-on-severity: moderate }

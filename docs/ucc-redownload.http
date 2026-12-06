@@ -1,0 +1,10 @@
+POST https://localhost:7031/api/ucc/redownload
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{ "serialNumber": 1001, "bse": "Y", "nse": "Y", "fno": "N", "cdx": "N",
+  "atsBse": "N", "atsFno": "N", "atsNse": "N", "all": "N", "mcx": "N",
+  "emailMobileChange": "N" }
+
+### 200 -> { "serialNumber": 1001, "success": true, "message": "SUCCESS", "outputParameters": { "v_error_msg": "SUCCESS" } }
+### 422 -> { "serialNumber": 1001, "success": false, "message": "<v_error_msg>", "outputParameters": { "v_error_msg": "<v_error_msg>" } }

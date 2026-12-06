@@ -1,0 +1,12 @@
+POST https://localhost:7031/api/ecls/reenable
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "caller": "SP_IDA_INFO_DP_ACCNTS",
+  "serialNo": "1001",
+  "flag": "Y"
+}
+
+### 200 -> { "serialNo": "1001", "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "serialNo": "1001", "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

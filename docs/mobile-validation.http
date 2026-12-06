@@ -1,0 +1,17 @@
+POST https://localhost:7031/api/customers/mobile-validation
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "iadSerialNo": 1001,
+  "iadAddressType": "PRIMARY",
+  "iadMobile": "9876543210",
+  "iadMobileRelation": "SELF",
+  "caller": "KYC_MODIFICATION",
+  "ipdDob": "1990-05-15",
+  "ipdSex": "M",
+  "maritalStatusSpouse": "SINGLE"
+}
+
+### 200 -> { "iadSerialNo": 1001, "success": true, "successFlag": "Y", "isDummyMobile": false, "isDummyMobileFlag": "N", "errorMessage": null }
+### 422 -> { "iadSerialNo": 1001, "success": false, "successFlag": "N", "isDummyMobile": false, "isDummyMobileFlag": "N", "errorMessage": "<V_ERROR_MSG>" }
