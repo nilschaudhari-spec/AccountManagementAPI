@@ -4,12 +4,12 @@
     "net10.0": {
       "Metalama.Framework": {
         "type": "Direct",
-        "requested": "[2026.1.33, )",
-        "resolved": "2026.1.33",
-        "contentHash": "YNhAQ3uosbfQOPoRasIsCVhGYwZRAXcw6aju4ioAg95uGlpSa222gWUMYZWerx2fnN/1lY6AhY/q5UlAbcjJ3w==",
+        "requested": "[2026.1.34, )",
+        "resolved": "2026.1.34",
+        "contentHash": "mZUtbYiimmujHeXmlpZH0JH81R7fgQ3ssbze9u88yMRthRkltujzlQpA7bnXj7+Pdo7N0hTFc+SuIuGirczEGQ==",
         "dependencies": {
           "Metalama.Compiler": "2026.1.22",
-          "Metalama.Framework.Redist": "2026.1.33"
+          "Metalama.Framework.Redist": "2026.1.34"
         }
       },
       "Microsoft.Extensions.Logging": {
@@ -111,8 +111,8 @@
       },
       "Metalama.Framework.Redist": {
         "type": "Transitive",
-        "resolved": "2026.1.33",
-        "contentHash": "irDcdGBUqISubPHBBrJht9azvHn0yfHBTE0g2o7ivod7Q2jFRROi1AdsLDPyWzYnchA5Gust35YO4JF0ou2mUw=="
+        "resolved": "2026.1.34",
+        "contentHash": "dcbkHfQmIBO2c0VEvrVma3qd8lV6VMwFxohQedN60UcwYVEiyj1xTUheAPptcrCucARTQv82DujqUrCXgDOhxw=="
       },
       "Microsoft.Extensions.Configuration": {
         "type": "Transitive",
