@@ -21,6 +21,16 @@ namespace AccountManagementService.API
             // Security: Kestrel limits, trusted proxies, rate limiting, CORS, HSTS, validation filter
             builder.AddApiSecurity();
 
+            // Load Oracle procedure allow-list from dedicated JSON file (fail-closed if absent)
+            var allowedProceduresFile = builder.Configuration.GetValue<string>("Oracle:AllowedProceduresFile")
+                ?? "allowed-procedures.json";
+            if (string.IsNullOrWhiteSpace(allowedProceduresFile) ||
+                allowedProceduresFile.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
+            {
+                throw new InvalidOperationException("Oracle:AllowedProceduresFile is invalid.");
+            }
+            builder.Configuration.AddJsonFile(allowedProceduresFile.Trim(), optional: true, reloadOnChange: true);
+
             // Data + business
             builder.Services.AddOracleData(builder.Configuration);
             builder.Services.AddBusinessServices();

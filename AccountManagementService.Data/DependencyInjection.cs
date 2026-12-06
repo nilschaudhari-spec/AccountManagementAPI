@@ -11,6 +11,17 @@ namespace AccountManagementService.Data
         {
             services.AddOptions<OracleOptions>()
                 .Bind(configuration.GetSection(OracleOptions.SectionName))
+                .Configure(options =>
+                {
+                    var fromJson = configuration.GetSection("AllowedProcedures").Get<string[]>();
+                    if (fromJson is not null)
+                    {
+                        options.AllowedProcedures = fromJson
+                            .Where(p => !string.IsNullOrWhiteSpace(p))
+                            .Select(p => p.Trim())
+                            .ToArray();
+                    }
+                })
                 .ValidateDataAnnotations()
                 .ValidateOnStart();            // fail fast if the connection string is missing
 

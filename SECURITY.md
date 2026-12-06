@@ -50,7 +50,7 @@ AllowedHosts=api.yourbank.example
 Oracle wallet / mTLS: use `Data Source=<tns alias>;TNS_ADMIN=/path/to/wallet` and keep the wallet outside the repo.
 
 ## Adding a new stored procedure
-1. Add it to `Oracle:AllowedProcedures`.
+1. Add it to `AccountManagementService.API/allowed-procedures.json` (path configurable via `Oracle:AllowedProceduresFile`).
 2. Call it through `IStoredProcedureExecutor` (`ExecuteAsync` for OUT params, `QueryAsync` for `SYS_REFCURSOR`).
 3. Grant `EXECUTE` on it to the runtime DB user only.
 

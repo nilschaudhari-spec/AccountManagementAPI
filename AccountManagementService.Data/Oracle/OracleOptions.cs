@@ -19,6 +19,9 @@ namespace AccountManagementService.Data.Oracle
         [Range(1, 600)]
         public int CommandTimeoutSeconds { get; set; } = 30;
 
+        /// <summary>Path to JSON file containing AllowedProcedures.</summary>
+        public string AllowedProceduresFile { get; set; } = "allowed-procedures.json";
+
         /// <summary>
         /// Allow-list of procedures that may be executed (e.g. "PKG_ACCOUNT.GET_ACCOUNT").
         /// Empty = no procedure can be executed (fail closed).

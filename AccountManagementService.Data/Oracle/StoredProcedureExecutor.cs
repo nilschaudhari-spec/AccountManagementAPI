@@ -38,7 +38,7 @@ namespace AccountManagementService.Data.Oracle
 
         public StoredProcedureExecutor(
             IOracleConnectionFactory factory,
-            IOptions<OracleOptions> options,
+            IOptionsSnapshot<OracleOptions> options,
             IAppLogger<StoredProcedureExecutor> logger)
         {
             _factory = factory;
