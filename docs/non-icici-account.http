@@ -1,0 +1,30 @@
+POST https://localhost:7031/api/accounts/non-icici
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "inaiSerialNo": 1001,
+  "inaiBnkCode": 102,
+  "inaiBnkAccountNo": "123456789012",
+  "inaiBnkBranchName": "MG ROAD",
+  "inaiType": "SAVINGS",
+  "inaiMicrCd": "400002001",
+  "inaiDefaultAccountFlg": "Y",
+  "inaiActiveFlg": "Y",
+  "inaiTypeOfProofMi": "CHEQUE",
+  "inaiOtherRemarks": "Verified",
+  "inaiAccTyp": "S",
+  "inaiIfscCd": "HDFC0000123",
+  "mode": "I",
+  "caller": "KYC_MODIFICATION",
+  "inaiCustFullName": "JOHN DOE",
+  "inaiBankCity": "MUMBAI",
+  "oldInaiBnkCode": null,
+  "mandateFlag": "N",
+  "inaiVpa": "johndoe@okhdfcbank",
+  "inaiUpiStatus": "VERIFIED",
+  "inaiNonMfMndtFlg": "N"
+}
+
+### 200 -> { "inaiSerialNo": 1001, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "inaiSerialNo": 1001, "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

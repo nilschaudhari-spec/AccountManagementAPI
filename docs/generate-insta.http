@@ -1,0 +1,21 @@
+POST https://localhost:7031/api/onboarding/generate-insta
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "panNo": "ABCDE1234F",
+  "userId": "JOHN1001",
+  "password": "<strong-password>",
+  "existingCust": "N",
+  "updateIp": "10.0.0.12",
+  "callerPage": "INSTA_REGISTRATION",
+  "formNo": "FRM20261201",
+  "iedEmployerNameOthers": "ACME CORP",
+  "iedClientDesgOthers": "ENGINEER",
+  "iedEmployerCode": "EMP01",
+  "iedClientDesgCode": "DSG01",
+  "iadMobile": "9876543210"
+}
+
+### 200 -> { "formNo": "FRM20261201", "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "formNo": "FRM20261201", "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

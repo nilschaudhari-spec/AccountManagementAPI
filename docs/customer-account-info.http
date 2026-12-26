@@ -1,0 +1,31 @@
+POST https://localhost:7031/api/accounts/customer-info
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "iaiSerialNo": 1001,
+  "iaiType": "TRADING",
+  "iaiBnkAccountNo": "000401123456",
+  "iaiBnkCustomerId": "CUST1001",
+  "iaiBnkBranchCd": "0004",
+  "iaiBnkAccountType": "SAVINGS",
+  "iaiBnkAccountExNewFlg": "E",
+  "iaiBnkAccountOpenDt": "2024-06-10",
+  "iaiIkitFlg": "N",
+  "iaiBnkAccountStatus": 1,
+  "iaiMatchAccountNo": "8500123456",
+  "iaiMatchAccountOpenDt": "2026-12-01",
+  "iaiMatchAccountStatus": 1,
+  "delFlag": "N",
+  "caller": "SVC_ACCT_INFO",
+  "mckrFlag": "Y",
+  "iaimRemark": "Verified",
+  "icadUpgrdSerialNo": null,
+  "iaiCpCode": null,
+  "iaiClassDownloadRunNo": 1,
+  "iaiBnkAccountFlag": "Y",
+  "iaiBankType": "ICICI"
+}
+
+### 200 -> { "iaiSerialNo": 1001, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "iaiSerialNo": 1001, "success": false, "successFlag": "N", "errorMessage": "<v_error_msg>" }

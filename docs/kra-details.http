@@ -1,0 +1,36 @@
+POST https://localhost:7031/api/kra/details
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "ikdPanNo": "ABCDE1234F",
+  "ikdStatus": "VERIFIED",
+  "ikdStatusDtInKra": "2026-12-01",
+  "ikdRejectionRemark": null,
+  "ikdDumpType": "I",
+  "ikdDownloadDt": "2026-12-01",
+  "ikdKraProvider": 1,
+  "appCallerName": "SVC_KRA_SYNC",
+  "ikdToken": "KRA-TKN-20261201",
+  "ikdTokenDate": "2026-12-01",
+  "ikdWebsvcStatusCode": "02",
+  "ikdWebsvcStatusDate": "2026-12-01",
+  "ikdWebsvcKraDate": "2026-12-01",
+  "ikdKycMode": 1,
+  "ikdIpvFlag": "Y",
+  "ikdCvlkraAppEntryDt": "2026-12-01",
+  "ikdCvlkraAppModDt": "2026-12-01",
+  "ikdCvlkraAppUpdtStatus": "07",
+  "ikdCvlkraAppHldDactRmk": null,
+  "ikdCvlkraAppUpdtRmks": null,
+  "ikdCvlkraAppStatusDelta": "N",
+  "ikdCvlkraAppUboFlag": "N",
+  "ikdCvlkraAppResStatus": "RESIDENT",
+  "ikdCvlkraAppEmail": "john.doe@example.com",
+  "ikdCvlkraAppMobile": "9876543210",
+  "ikdCvlkraAppCorrAddPrf": "AADHAAR",
+  "ikdCvlkraAppPerAddPrf": "AADHAAR"
+}
+
+### 200 -> { "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

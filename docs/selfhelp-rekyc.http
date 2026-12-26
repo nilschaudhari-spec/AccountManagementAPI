@@ -1,0 +1,26 @@
+POST https://localhost:7031/api/rekyc/self-help
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "serialNo": 1001,
+  "panNo": "ABCDE1234F",
+  "caller": "SVC_SELFHELP_REKYC",
+  "uidaiAddress": "101 MG ROAD FORT MUMBAI",
+  "city": "MUMBAI",
+  "state": "MAHARASHTRA",
+  "country": "INDIA",
+  "pincode": "400001",
+  "email": "john.doe@example.com",
+  "emailRelation": "SELF",
+  "mobile": "9876543210",
+  "mobileRelation": "SELF",
+  "updateIp": "10.0.0.12",
+  "emModEsignedFor": "BOTH",
+  "emModEsignedDt": "2026-12-01",
+  "maritialStatus": "SINGLE",
+  "aadharLast4Dgt": "1234"
+}
+
+### 200 -> { "serialNo": 1001, "success": true, "successFlag": "Y", "verifiedFlag": "Y", "errorMessage": null }
+### 422 -> { "serialNo": 1001, "success": false, "successFlag": "N", "verifiedFlag": "P", "errorMessage": "<V_ERROR_MSG>" }

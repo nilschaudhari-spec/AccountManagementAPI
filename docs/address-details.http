@@ -1,0 +1,36 @@
+POST https://localhost:7031/api/customers/address-details
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "iadSerialNo": 1001,
+  "iadAddressType": "CORRESPONDENCE",
+  "iadAddress1": "101 MG ROAD",
+  "iadAddress2": "FORT",
+  "iadAddress3": null,
+  "iadAddress4": null,
+  "iadCityCd": "MUM",
+  "iadStateCd": "MH",
+  "iadCountryCd": "IN",
+  "iadPin": "400001",
+  "iadTelRes": null,
+  "iadTelOff": null,
+  "iadMobile": "9876543210",
+  "iadMailAddressFlg": "Y",
+  "delFlag": "N",
+  "iadJhAlias": 1,
+  "iadPageName": "KYC_ADDRESS_DTLS",
+  "iadUpdateIp": "10.0.0.12",
+  "iadUpdateChannel": "WEB",
+  "iadTelOffIsd": null,
+  "iadTelOffStd": null,
+  "iadTelResIsd": null,
+  "iadTelResStd": null,
+  "iadMobileIsd": "91",
+  "iadMobileRelation": "SELF",
+  "iadRmPreferredLocPin": "400001",
+  "iadAddressSubType": "RESIDENTIAL"
+}
+
+### 200 -> { "iadSerialNo": 1001, "iadAddressType": "CORRESPONDENCE", "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "iadSerialNo": 1001, "iadAddressType": "CORRESPONDENCE", "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

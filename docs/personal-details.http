@@ -1,0 +1,45 @@
+POST https://localhost:7031/api/customers/personal-details
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "ipdSerialNo": 1001,
+  "ipdType": "INDIVIDUAL",
+  "ipdTitle": "MR",
+  "ipdFirstName": "JOHN",
+  "ipdMiddleName": "M",
+  "ipdLastName": "DOE",
+  "ipdDob": "1990-05-15",
+  "ipdSex": "M",
+  "ipdMinorFlg": "N",
+  "ipdEmail": "john.doe@example.com",
+  "ipdEmail2": null,
+  "ipdCountryBirth": "INDIA",
+  "ipdNationality": "INDIAN",
+  "delFlag": "N",
+  "ipdDesignation": "ENGINEER",
+  "ipdAuthorizedPersonCd": null,
+  "ipdRelation": "SELF",
+  "ipdUserId": "JOHN1001",
+  "ipdJhAlias": 1,
+  "pageCalling": "KYC_PERSONAL_DTLS",
+  "ipdUpdateIp": "10.0.0.12",
+  "ipdUpdateChannel": "WEB",
+  "ipdPoliticalConnet": "NA",
+  "ipdUsPerson": "N",
+  "ipdTaxFilingCountry1": "INDIA",
+  "ipdTaxFilingCountryTin1": "ABCDE1234F",
+  "ipdFatcaClientsForm": "FATCA_SELF_DECL",
+  "ipdFatcaClntFrmRecdDt": "2026-12-01",
+  "ipdFatcaDeclrnAccptDt": "2026-12-01",
+  "ipdTaxFilingCountry2": null,
+  "ipdTaxFilingCountryTin2": null,
+  "ipdPlaceOfBirth": "MUMBAI",
+  "ipdFatcaSourceOfWealth": "SALARY",
+  "ipdFatcaNatureOfBusiness": "SERVICE",
+  "ipdFatcaIpAddress": "10.0.0.12",
+  "ipdEmailRelation": "SELF"
+}
+
+### 200 -> { "ipdSerialNo": 1001, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "ipdSerialNo": 1001, "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

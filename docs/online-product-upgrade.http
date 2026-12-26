@@ -1,0 +1,22 @@
+POST https://localhost:7031/api/products/online-upgrade
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "usrCategory": 1,
+  "matchAccount": "8500123456",
+  "eqFlg": "Y",
+  "mfFlg": "Y",
+  "fnoFlg": "Y",
+  "commFlg": "N",
+  "posFlg": "N",
+  "ipoFlg": "Y",
+  "insFlg": "N",
+  "loansFlg": "N",
+  "cdxFlg": "Y",
+  "fiFlg": "N",
+  "npsFlg": "Y"
+}
+
+### 200 -> { "usrCategory": 1, "newUsrCategory": 2, "success": true, "statusFlag": "Y", "errorMessage": null }
+### 422 -> { "usrCategory": 1, "newUsrCategory": null, "success": false, "statusFlag": "N", "errorMessage": "<P_ERROR_Message>" }

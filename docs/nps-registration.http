@@ -1,0 +1,38 @@
+POST https://localhost:7031/api/nps/registration
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "npsSerialNo": 1001,
+  "npsFirstNameFn": "JANE",
+  "npsMiddleNameFn": null,
+  "npsLastNameFn": "DOE",
+  "npsDobFn": "1992-08-20",
+  "npsPercentageFn": 100,
+  "npsMinorFlagFn": "N",
+  "npsNomRelationshipFn": "SPOUSE",
+  "npsIfscCode": "ICIC0000004",
+  "npsSmsAlert": "Y",
+  "npsClientCategory": 1,
+  "npsAppFatherFirstName": "ROBERT",
+  "npsAppFatherMidName": null,
+  "npsAppFatherLastName": "DOE",
+  "npsPageCalling": "NPS_REGISTRATION",
+  "npsTierType": "TIER1",
+  "npsNomi1Addr1": "101 MG ROAD",
+  "npsNomi1CityCd": "MUM",
+  "npsNomi1StateCd": "MH",
+  "npsNomi1CountryCd": "IN",
+  "npsNomi1Pin": "400001",
+  "npsCustomerQualifcation": "GRADUATE",
+  "npsUpdateIp": "10.0.0.12",
+  "npsAppMotherFirstName": "MARY",
+  "npsAppMotherLastName": "DOE",
+  "npsAppMaritalStatus": "MARRIED",
+  "npsAppAddressSubTypePmt": "RESIDENTIAL",
+  "npsAppAddressSubTypeCor": "RESIDENTIAL",
+  "npsMobile": "9876543210"
+}
+
+### 200 -> { "npsSerialNo": 1001, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "npsSerialNo": 1001, "success": false, "successFlag": "N", "errorMessage": "<V_NPS_ERROR_MSG>" }

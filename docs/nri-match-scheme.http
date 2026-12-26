@@ -1,0 +1,14 @@
+POST https://localhost:7031/api/customers/nri-match-scheme
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "icdSerialNo": 1001,
+  "icdNriCategoryType": "NRE",
+  "icdNriBaseScheme": 10,
+  "icdNriCurrentScheme": 12,
+  "delFlag": "N"
+}
+
+### 200 -> { "icdSerialNo": 1001, "icdNriCurrentScheme": 12, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "icdSerialNo": 1001, "icdNriCurrentScheme": 12, "success": false, "successFlag": "N", "errorMessage": "<v_error_msg>" }

@@ -1,0 +1,13 @@
+POST https://localhost:7031/api/validations/fno-cdx
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "matchAccountNo": "8500123456",
+  "caller": "SVC_ACTV_ACCT_E",
+  "tobeEnableFlg": "Y",
+  "validationType": "CDX"
+}
+
+### 200 -> { "validationType": "CDX", "success": true, "successFlag": "Y", "isValidated": true, "validationFlag": "Y", "errorMessage": null }
+### 422 -> { "validationType": "CDX", "success": false, "successFlag": "N", "isValidated": false, "validationFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

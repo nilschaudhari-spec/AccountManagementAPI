@@ -82,3 +82,103 @@ Grant the runtime user `EXECUTE ON SP_REENABLE_FOR_ECLS_INCRMNTL` only.
 `POST /api/cersai/request-details` processes CERSAI request details via `CersaiReqDtlsRepository` → `SP_ICRD_INFO_CERSAI_REQ_DTLS_EBA`.
 PAN travels in the body only, endpoint is rate-limited (strict), and `PanNo` is marked `[Sensitive]` so it is redacted from application logs.
 Grant the runtime user `EXECUTE ON SP_ICRD_INFO_CERSAI_REQ_DTLS_EBA` only.
+
+## SP_INFO_NONICICI_ACCT_INFO_EBA
+`POST /api/accounts/non-icici` manages non-ICICI bank account details via `NonIciciAccountRepository` → `SP_INFO_NONICICI_ACCT_INFO_EBA`.
+Audit fields (`V_INAI_ENTERED_BY`, `V_INAI_MODIFIED_BY`) come from the authenticated API client, and `InaiBnkAccountNo`, `InaiCustFullName`, and `InaiVpa` are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_INFO_NONICICI_ACCT_INFO_EBA` only.
+
+## SP_FNO_CDX_VALIDATIONS
+`POST /api/validations/fno-cdx` validates FNO/CDX eligibility via `FnoCdxValidationRepository` → `SP_FNO_CDX_VALIDATIONS` and returns `validationType`, `success`, `successFlag`, `isValidated`, `validationFlag`, and `errorMessage`.
+Audit fields (`V_ENTERED_BY`, `V_MODIFIED_BY`) come from the authenticated API client, and `MatchAccountNo` is marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_FNO_CDX_VALIDATIONS` only.
+
+## SP_IPD_INFO_PERSONAL_DTLS_EBA
+`POST /api/customers/personal-details` updates personal and FATCA details via `PersonalDetailsRepository` → `SP_IPD_INFO_PERSONAL_DTLS_EBA`.
+Audit fields (`V_IPD_ENTERED_BY`, `V_IPD_MODIFIED_BY`) come from the authenticated API client, and PII/TIN/IP fields are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IPD_INFO_PERSONAL_DTLS_EBA` only.
+
+## SP_ICD_INFO_CLIENT_DTLS_EBA
+`POST /api/customers/client-details` updates client risk, GST, and brokerage model details via `ClientDetailsRepository` → `SP_ICD_INFO_CLIENT_DTLS_EBA`.
+`IcdGstin` is marked `[Sensitive]` so it is redacted from application logs.
+Grant the runtime user `EXECUTE ON SP_ICD_INFO_CLIENT_DTLS_EBA` only.
+
+## SP_IKD_INFO_KRA_DTLS_EBA
+`POST /api/kra/details` updates KRA / CVLKRA details via `KraDetailsRepository` → `SP_IKD_INFO_KRA_DTLS_EBA`.
+Audit fields (`V_IKD_INSERTED_BY`, `V_IKD_MODIFY_BY`, `V_IKD_STATUS_UPDATE_BY`) come from the authenticated API client, and `IkdPanNo`, `IkdToken`, `IkdCvlkraAppEmail`, and `IkdCvlkraAppMobile` are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IKD_INFO_KRA_DTLS_EBA` only.
+
+## SP_IAD_INFO_ADDRESS_DTLS_EBA
+`POST /api/customers/address-details` updates customer address and contact details via `AddressDetailsRepository` → `SP_IAD_INFO_ADDRESS_DTLS_EBA`.
+Audit fields (`V_IAD_ENTERED_BY`, `V_IAD_MODIFIED_BY`) come from the authenticated API client, and address lines, PIN, phone/mobile, and IP are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IAD_INFO_ADDRESS_DTLS_EBA` only.
+
+## SP_IID_INFO_IDEN_DTLS_EBA
+`POST /api/customers/identification-details` updates identification document details via `IdentificationDetailsRepository` → `SP_IID_INFO_IDEN_DTLS_EBA`.
+Audit fields (`V_IID_ENTERED_BY`, `V_IID_MODIFIED_BY`) come from the authenticated API client, and `IidNo` and `IidDet` are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IID_INFO_IDEN_DTLS_EBA` only.
+
+## SP_IAI_INFO_ACCOUNT_INFO_EBA
+`POST /api/accounts/info` updates linked bank and match account details via `AccountInfoRepository` → `SP_IAI_INFO_ACCOUNT_INFO_EBA`.
+`V_IAI_ENTERED_BY` comes from the authenticated API client, and `IaiBnkAccountNo` and `IaiMatchAccountNo` are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IAI_INFO_ACCOUNT_INFO_EBA` only.
+
+## SP_GENERATE_OIO_FOR_SITE_EBA
+`POST /api/onboarding/generate-oio` processes OIO onboarding via `GenerateOioRepository` → `SP_GENERATE_OIO_FOR_SITE_EBA`.
+Credentials (`UserId`, `Password`) and PII (`IcdPanNo`, names, DOB, addresses, PIN, email, mobile, IP) are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_GENERATE_OIO_FOR_SITE_EBA` only.
+
+## SP_GENERATE_INSTA_FOR_SITE
+`POST /api/onboarding/generate-insta` processes Insta onboarding via `GenerateInstaRepository` → `SP_GENERATE_INSTA_FOR_SITE`.
+Credentials (`UserId`, `Password`) and PII (`PanNo`, `UpdateIp`, `IadMobile`) are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_GENERATE_INSTA_FOR_SITE` only.
+
+## SP_IUD_INFO_UCC_DTLS
+`POST /api/ucc/details` updates UCC mapping details via `UccDetailsRepository` → `SP_IUD_INFO_UCC_DTLS`.
+`V_IUD_MODIFIED_BY` comes from the authenticated API client, and `IudMatchAccnt` is marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IUD_INFO_UCC_DTLS` only.
+
+## SP_IEAD_EBA
+`POST /api/customers/agreement-details` updates customer agreement details via `AgreementDetailsRepository` → `SP_IEAD_EBA`.
+Audit fields (`V_IEAD_ENTERED_BY`, `V_IEAD_MODIFIED_BY`) come from the authenticated API client.
+Grant the runtime user `EXECUTE ON SP_IEAD_EBA` only.
+
+## SP_IAD_INFO_ADDRESS_DTLS
+`POST /api/customers/address-info` updates extended customer address, depository, and eSign details via `CustomerAddressInfoRepository` → `SP_IAD_INFO_ADDRESS_DTLS`.
+Audit fields (`V_IAD_ENTERED_BY`, `V_IAD_MODIFIED_BY`) come from the authenticated API client, and address/PIN/phone/mobile/IP fields are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IAD_INFO_ADDRESS_DTLS` only.
+
+## SP_NPS_INT_TRN_EBA
+`POST /api/nps/internal-transfer` processes NPS internal serial transfers via `NpsInternalTransferRepository` → `SP_NPS_INT_TRN_EBA`.
+`NpsSourcePan` travels in the body only and is marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_NPS_INT_TRN_EBA` only.
+
+## SP_NPS_REG_UPD_DTLS_EBA
+`POST /api/nps/registration` updates NPS registration, nominee, and family details via `NpsRegistrationRepository` → `SP_NPS_REG_UPD_DTLS_EBA`.
+All nominee/guardian/family names, DOBs, addresses, PINs, IP, and mobile number are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_NPS_REG_UPD_DTLS_EBA` only.
+
+## SP_ONLINE_PRODUCT_UPGRADE
+`POST /api/products/online-upgrade` upgrades product flags via `OnlineProductUpgradeRepository` → `SP_ONLINE_PRODUCT_UPGRADE` and returns `usrCategory`, `newUsrCategory`, `success`, `statusFlag`, and `errorMessage`.
+`MatchAccount` is marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_ONLINE_PRODUCT_UPGRADE` only.
+
+## SP_IAI_INFO_ACCOUNT_INFO
+`POST /api/accounts/customer-info` updates extended customer bank and match account info via `CustomerAccountInfoRepository` → `SP_IAI_INFO_ACCOUNT_INFO`.
+Audit fields (`v_iai_entered_by`, `v_iai_modified_by`) come from the authenticated API client, and bank/customer/match identifiers are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IAI_INFO_ACCOUNT_INFO` only.
+
+## SP_SELFHELP_REKYC_EBA
+`POST /api/rekyc/self-help` processes self-help Re-KYC via `SelfHelpRekycRepository` → `SP_SELFHELP_REKYC_EBA` and returns `serialNo`, `success`, `successFlag`, `verifiedFlag`, and `errorMessage`.
+PAN, UIDAI address, PIN, email, mobile, IP, and Aadhaar last 4 digits are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_SELFHELP_REKYC_EBA` only.
+
+## SP_IDDP_INFO_DP_DATA_PUSH_EBA
+`POST /api/dp/data-push` pushes DP contact updates via `DpDataPushRepository` → `SP_IDDP_INFO_DP_DATA_PUSH_EBA`.
+`V_ENTERED_BY` comes from the authenticated API client, and `DpClientId`, `Mobile`, and `Email` are marked `[Sensitive]`.
+Grant the runtime user `EXECUTE ON SP_IDDP_INFO_DP_DATA_PUSH_EBA` only.
+
+## SP_ICD_UPDATE_NRIMATCHSCHEME
+`POST /api/customers/nri-match-scheme` updates NRI base/current match schemes via `NriMatchSchemeRepository` → `SP_ICD_UPDATE_NRIMATCHSCHEME`.
+Audit fields (`v_icd_entered_by`, `v_icd_modified_by`) come from the authenticated API client.
+Grant the runtime user `EXECUTE ON SP_ICD_UPDATE_NRIMATCHSCHEME` only.

@@ -1,0 +1,17 @@
+POST https://localhost:7031/api/dp/data-push
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "appCaller": "SVC_DP_PUSH",
+  "dpClientId": "IN30290212345678",
+  "serialNo": "1001",
+  "mobile": "9876543210",
+  "email": "john.doe@example.com",
+  "type": "NSDL",
+  "updateFlag": "Y",
+  "recordType": "MODIFY"
+}
+
+### 200 -> { "serialNo": "1001", "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "serialNo": "1001", "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

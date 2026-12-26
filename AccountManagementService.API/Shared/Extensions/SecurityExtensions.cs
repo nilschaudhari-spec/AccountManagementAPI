@@ -87,6 +87,26 @@ namespace AccountManagementService.API.Shared.Extensions
             builder.Services.AddScoped<IValidator<Features.MobileValidation.MobileValidationRequest>, Features.MobileValidation.MobileValidationRequestValidator>();
             builder.Services.AddScoped<IValidator<Features.EclsReenable.EclsReenableRequest>, Features.EclsReenable.EclsReenableRequestValidator>();
             builder.Services.AddScoped<IValidator<Features.Cersai.CersaiReqDtlsRequest>, Features.Cersai.CersaiReqDtlsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.NonIciciAccount.NonIciciAccountRequest>, Features.NonIciciAccount.NonIciciAccountRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.FnoCdxValidation.FnoCdxValidationRequest>, Features.FnoCdxValidation.FnoCdxValidationRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.PersonalDetails.PersonalDetailsRequest>, Features.PersonalDetails.PersonalDetailsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.ClientDetails.ClientDetailsRequest>, Features.ClientDetails.ClientDetailsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.KraDetails.KraDetailsRequest>, Features.KraDetails.KraDetailsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.AddressDetails.AddressDetailsRequest>, Features.AddressDetails.AddressDetailsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.IdentificationDetails.IdentificationDetailsRequest>, Features.IdentificationDetails.IdentificationDetailsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.AccountInfo.AccountInfoRequest>, Features.AccountInfo.AccountInfoRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.GenerateOio.GenerateOioRequest>, Features.GenerateOio.GenerateOioRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.GenerateInsta.GenerateInstaRequest>, Features.GenerateInsta.GenerateInstaRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.UccDetails.UccDetailsRequest>, Features.UccDetails.UccDetailsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.AgreementDetails.AgreementDetailsRequest>, Features.AgreementDetails.AgreementDetailsRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.CustomerAddressInfo.CustomerAddressInfoRequest>, Features.CustomerAddressInfo.CustomerAddressInfoRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.NpsInternalTransfer.NpsInternalTransferRequest>, Features.NpsInternalTransfer.NpsInternalTransferRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.NpsRegistration.NpsRegistrationRequest>, Features.NpsRegistration.NpsRegistrationRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.OnlineProductUpgrade.OnlineProductUpgradeRequest>, Features.OnlineProductUpgrade.OnlineProductUpgradeRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.CustomerAccountInfo.CustomerAccountInfoRequest>, Features.CustomerAccountInfo.CustomerAccountInfoRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.SelfHelpRekyc.SelfHelpRekycRequest>, Features.SelfHelpRekyc.SelfHelpRekycRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.DpDataPush.DpDataPushRequest>, Features.DpDataPush.DpDataPushRequestValidator>();
+            builder.Services.AddScoped<IValidator<Features.NriMatchScheme.NriMatchSchemeRequest>, Features.NriMatchScheme.NriMatchSchemeRequestValidator>();
             builder.Services.AddControllers(o => o.Filters.Add<ValidationFilter>());
             builder.Services.AddProblemDetails();
 

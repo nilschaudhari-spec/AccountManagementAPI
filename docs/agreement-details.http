@@ -1,0 +1,15 @@
+POST https://localhost:7031/api/customers/agreement-details
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "ieadSerialNo": 1001,
+  "ieadAgreementCd": "AGR01",
+  "ieadAgreementDt": "2026-12-01",
+  "ieadRemarks": "Signed electronically",
+  "ieadActiveFlag": "Y",
+  "caller": "SVC_AGREEMENT_UPD"
+}
+
+### 200 -> { "ieadSerialNo": 1001, "ieadAgreementCd": "AGR01", "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "ieadSerialNo": 1001, "ieadAgreementCd": "AGR01", "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

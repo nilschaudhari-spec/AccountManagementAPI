@@ -1,0 +1,13 @@
+POST https://localhost:7031/api/nps/internal-transfer
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "npsSourceSerialNo": 1001,
+  "npsDestSerialNo": 1002,
+  "npsSourcePan": "ABCDE1234F",
+  "npsPageCalling": "NPS_INT_TRANSFER"
+}
+
+### 200 -> { "npsSourceSerialNo": 1001, "npsDestSerialNo": 1002, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "npsSourceSerialNo": 1001, "npsDestSerialNo": 1002, "success": false, "successFlag": "N", "errorMessage": "<V_NPS_ERROR_MSG>" }

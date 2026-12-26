@@ -1,0 +1,16 @@
+POST https://localhost:7031/api/customers/client-details
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "icdSerialNo": 1001,
+  "icdRskCtgry": "LOW",
+  "icdGstRegistered": "Y",
+  "icdGstin": "27ABCDE1234F1Z5",
+  "icdGstSpclExemption": "N",
+  "pageName": "CLIENT_DTLS_EBA",
+  "icdBrkgMdlFlg": "Y"
+}
+
+### 200 -> { "icdSerialNo": 1001, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "icdSerialNo": 1001, "success": false, "successFlag": "N", "errorMessage": "<v_error_msg>" }

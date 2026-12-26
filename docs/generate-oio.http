@@ -1,0 +1,41 @@
+POST https://localhost:7031/api/onboarding/generate-oio
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "ifaCode": "IFA001",
+  "icdCustType": "IND",
+  "icdPanNo": "ABCDE1234F",
+  "ipdSex": "M",
+  "ipdDob": "1990-05-15",
+  "ipdTitle": "MR",
+  "ipdFirstName": "JOHN",
+  "ipdMiddleName": "M",
+  "ipdLastName": "DOE",
+  "iadCorAddress1": "101 MG ROAD",
+  "iadCorAddress2": "FORT",
+  "iadCorAddress3": null,
+  "iadPemtAddress1": "101 MG ROAD",
+  "iadPemtAddress2": "FORT",
+  "iadPemtAddress3": null,
+  "iadCityCd": "MUM",
+  "iadStateCd": "MH",
+  "iadCountryCd": "IN",
+  "iadPin": "400001",
+  "iadUpdateIp": "10.0.0.12",
+  "ipdEmail": "john.doe@example.com",
+  "iadMobile": "9876543210",
+  "icdOccCd": "01",
+  "icdIncomeCatCd": "03",
+  "callerId": "SITE_EBA",
+  "callerPage": "OIO_REGISTRATION",
+  "userId": "JOHN1001",
+  "password": "<strong-password>",
+  "existingCust": "N",
+  "iadMobileRelation": "SELF",
+  "ipdEmailRelation": "SELF",
+  "mrfTaxStatus": "INDIVIDUAL"
+}
+
+### 200 -> { "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

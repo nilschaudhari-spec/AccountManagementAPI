@@ -24,11 +24,11 @@ namespace AccountManagementService.Data.Oracle
     [NoLog]
     public sealed partial class StoredProcedureExecutor : IStoredProcedureExecutor
     {
-        // [SCHEMA.][PACKAGE.]PROCEDURE - Oracle identifiers only, no quotes/spaces/semicolons.
-        [GeneratedRegex(@"\A[A-Za-z][A-Za-z0-9_$#]{0,29}(\.[A-Za-z][A-Za-z0-9_$#]{0,29}){0,2}\z")]
+        // [SCHEMA.][PACKAGE.]PROCEDURE - Oracle identifiers only (up to 128 chars since Oracle 12.2), no quotes/spaces/semicolons.
+        [GeneratedRegex(@"\A[A-Za-z][A-Za-z0-9_$#]{0,127}(\.[A-Za-z][A-Za-z0-9_$#]{0,127}){0,2}\z")]
         private static partial Regex ProcedureNameRegex();
 
-        [GeneratedRegex(@"\A[A-Za-z][A-Za-z0-9_$#]{0,29}\z")]
+        [GeneratedRegex(@"\A[A-Za-z][A-Za-z0-9_$#]{0,127}\z")]
         private static partial Regex ParamNameRegex();
 
         private readonly IOracleConnectionFactory _factory;

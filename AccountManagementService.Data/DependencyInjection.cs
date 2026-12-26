@@ -33,6 +33,26 @@ namespace AccountManagementService.Data
             services.AddScoped<IMobileValidationRepository, MobileValidationRepository>();
             services.AddScoped<IEclsReenableRepository, EclsReenableRepository>();
             services.AddScoped<ICersaiReqDtlsRepository, CersaiReqDtlsRepository>();
+            services.AddScoped<INonIciciAccountRepository, NonIciciAccountRepository>();
+            services.AddScoped<IFnoCdxValidationRepository, FnoCdxValidationRepository>();
+            services.AddScoped<IPersonalDetailsRepository, PersonalDetailsRepository>();
+            services.AddScoped<IClientDetailsRepository, ClientDetailsRepository>();
+            services.AddScoped<IKraDetailsRepository, KraDetailsRepository>();
+            services.AddScoped<IAddressDetailsRepository, AddressDetailsRepository>();
+            services.AddScoped<IIdentificationDetailsRepository, IdentificationDetailsRepository>();
+            services.AddScoped<IAccountInfoRepository, AccountInfoRepository>();
+            services.AddScoped<IGenerateOioRepository, GenerateOioRepository>();
+            services.AddScoped<IGenerateInstaRepository, GenerateInstaRepository>();
+            services.AddScoped<IUccDetailsRepository, UccDetailsRepository>();
+            services.AddScoped<IAgreementDetailsRepository, AgreementDetailsRepository>();
+            services.AddScoped<ICustomerAddressInfoRepository, CustomerAddressInfoRepository>();
+            services.AddScoped<INpsInternalTransferRepository, NpsInternalTransferRepository>();
+            services.AddScoped<INpsRegistrationRepository, NpsRegistrationRepository>();
+            services.AddScoped<IOnlineProductUpgradeRepository, OnlineProductUpgradeRepository>();
+            services.AddScoped<ICustomerAccountInfoRepository, CustomerAccountInfoRepository>();
+            services.AddScoped<ISelfHelpRekycRepository, SelfHelpRekycRepository>();
+            services.AddScoped<IDpDataPushRepository, DpDataPushRepository>();
+            services.AddScoped<INriMatchSchemeRepository, NriMatchSchemeRepository>();
 
             services.AddHealthChecks().AddCheck<OracleHealthCheck>("oracle", tags: ["ready"]);
             return services;

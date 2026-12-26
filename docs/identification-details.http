@@ -1,0 +1,22 @@
+POST https://localhost:7031/api/customers/identification-details
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "iidSerialNo": 1001,
+  "iidType": "PASSPORT",
+  "iidNo": "P1234567",
+  "iidIssueDt": "2020-01-15",
+  "iidExpiryDt": "2030-01-14",
+  "iidIssuePlace": "MUMBAI",
+  "iidDet": "Passport verification",
+  "iidVerifyFlg": "Y",
+  "iidBranchCode": "0001",
+  "delFlag": "N",
+  "iidJhAlias": 1,
+  "iidBankType": "ICICI",
+  "appCaller": "KYC_IDEN_DTLS"
+}
+
+### 200 -> { "iidSerialNo": 1001, "iidType": "PASSPORT", "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "iidSerialNo": 1001, "iidType": "PASSPORT", "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }

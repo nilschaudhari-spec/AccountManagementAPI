@@ -1,0 +1,20 @@
+POST https://localhost:7031/api/accounts/info
+X-Api-Key: <your key>
+Content-Type: application/json
+
+{
+  "iaiSerialNo": 1001,
+  "iaiType": "TRADING",
+  "iaiBnkAccountNo": "000401123456",
+  "iaiMatchAccountNo": "8500123456",
+  "iaiMatchAccountOpenDt": "2026-12-01",
+  "iaiMatchAccountStatus": 1,
+  "caller": "SVC_MBL_ACCAPPL",
+  "iaiBnkBranchCd": "0004",
+  "iaiBnkAccountType": "SAVINGS",
+  "iaiBnkAccountOpenDt": "2024-06-10",
+  "iaiBnkAccountFlag": "Y"
+}
+
+### 200 -> { "iaiSerialNo": 1001, "success": true, "successFlag": "Y", "errorMessage": null }
+### 422 -> { "iaiSerialNo": 1001, "success": false, "successFlag": "N", "errorMessage": "<V_ERROR_MSG>" }
